@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ukraine Conflict &amp; Strike Analysis Dashboard (2022–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-block">
+        <h1 class="heading-1">
+          Ukraine Conflict &amp; Strike Monitor
+          <span class="live-badge"><span class="live-dot"></span>2026 Dataset</span>
+        </h1>
+        <p class="body-sub-text-1">Verified UN OHCHR Civilian Casualties, ACLED Remote Violence Events, and Aeris Strike &amp; Air-Alert Telemetry</p>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Dashboard Views">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-national" id="btn-tab-national">
+          Tab One &mdash; National Analysis
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-oblast" id="btn-tab-oblast">
+          Tab Two &mdash; Oblast Analysis
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ====================================================================
+         TAB ONE: NATIONAL ANALYSIS
+         ==================================================================== -->
+    <section id="tab-national" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-national">
+
+      <!-- National Summary KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="body-sub-text-1">UN Verified Killed (Feb 2022 &ndash; Oct 2026)</span>
+          <span class="kpi-value danger" id="kpi-un-killed">17,994</span>
+          <span class="body-sub-text-2" id="kpi-un-killed-2026">2,957 killed in 2026 YTD</span>
+        </div>
+        <div class="kpi-card">
+          <span class="body-sub-text-1">UN Verified Injured (Feb 2022 &ndash; Oct 2026)</span>
+          <span class="kpi-value warning" id="kpi-un-injured">57,854</span>
+          <span class="body-sub-text-2" id="kpi-un-injured-2026">17,218 injured in 2026 YTD</span>
+        </div>
+        <div class="kpi-card">
+          <span class="body-sub-text-1">ACLED Strikes / Events (2026 YTD)</span>
+          <span class="kpi-value primary" id="kpi-acled-events">61,217</span>
+          <span class="body-sub-text-2">48 full weeks (Jan 03 &ndash; Nov 28, 2026)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="body-sub-text-1">ACLED Reported Fatalities (2026 YTD)</span>
+          <span class="kpi-value danger" id="kpi-acled-fatalities">15,670</span>
+          <span class="body-sub-text-2">Across 26 Ukrainian admin1 regions</span>
+        </div>
+      </div>
+
+      <!-- BOX ONE: Civilian Fatalities and Injuries throughout Ukraine -->
+      <article class="dashboard-box" id="box-one">
+        <div class="box-header">
+          <div class="box-title-group">
+            <h2 class="heading-2">1. Civilian Fatalities and Injuries throughout Ukraine.</h2>
+            <p class="body-text-2">Monthly UN Human Rights Monitoring Mission in Ukraine (HRMMU) verified civilian casualties since February 2022.</p>
+          </div>
+          <div class="box-controls">
+            <div class="pill-group" id="un-range-filter" aria-label="Timeframe filter">
+              <button class="pill-btn active" data-range="all">All-Time (2022&ndash;2026)</button>
+              <button class="pill-btn" data-range="2025-2026">2025&ndash;2026</button>
+              <button class="pill-btn" data-range="2026">2026 YTD</button>
+            </div>
+            <div class="pill-group" id="un-mode-filter" aria-label="Chart stacking mode">
+              <button class="pill-btn active" data-mode="stacked">Stacked</button>
+              <button class="pill-btn" data-mode="grouped">Grouped</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="chart-un-casualties"></canvas>
+        </div>
+
+        <div class="box-footer">
+          <div class="metric-summary-inline" id="un-selection-summary">
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#dc2626"></span>Killed: <strong id="un-sum-killed">17,994</strong></span>
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#f59e0b"></span>Injured: <strong id="un-sum-injured">57,854</strong></span>
+            <span class="metric-chip body-sub-text-1">Total Casualties: <strong id="un-sum-total">75,848</strong></span>
+          </div>
+          <p class="body-sub-text-2">
+            Source: <a href="https://ukraine.ohchr.org/en/reports" target="_blank" rel="noopener noreferrer">https://ukraine.ohchr.org/en/reports</a> &bull; Google Sheet: &lsquo;UN Casualty Data&rsquo; tab
+          </p>
+        </div>
+      </article>
+
+      <!-- BOX TWO: Chart of ACLED Strikes and Fatalities this year - by four week period -->
+      <article class="dashboard-box" id="box-two">
+        <div class="box-header">
+          <div class="box-title-group">
+            <h2 class="heading-2">2. Chart of ACLED Strikes and Fatalities this year - by four week period</h2>
+            <p class="body-text-2">Aggregated 2026 ACLED remote violence events (strikes, shelling, remote explosives) and reported fatalities grouped into 12 consecutive four-week periods to date.</p>
+          </div>
+          <div class="box-controls">
+            <div class="pill-group" id="bucket-subtype-filter" aria-label="Sub-event type filter">
+              <button class="pill-btn active" data-subtype="all">All Strikes &amp; Events</button>
+              <button class="pill-btn" data-subtype="Air/drone strike">Air / Drone Strike</button>
+              <button class="pill-btn" data-subtype="Shelling/artillery/missile attack">Shelling / Artillery / Missile</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="chart-acled-4week"></canvas>
+        </div>
+
+        <div class="box-footer">
+          <div class="metric-summary-inline">
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#1d4ed8"></span>Peak 4-Wk Strikes: <strong id="peak-4wk-strikes">5,913 (P10: Sep 12 &ndash; Oct 03)</strong></span>
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#dc2626"></span>Peak 4-Wk Fatalities: <strong id="peak-4wk-fatalities">1,643 (P12: Nov 07 &ndash; Nov 28)</strong></span>
+          </div>
+          <p class="body-sub-text-2">
+            Source: ACLED Raw dataset (country = Ukraine, excluding partial opening week 2025-12-27; 48 full weeks through Nov 28, 2026)
+          </p>
+        </div>
+      </article>
+
+      <!-- BOX THREE: Chart of ACLED Strikes and Fatalities this year - by day -->
+      <article class="dashboard-box" id="box-three">
+        <div class="box-header">
+          <div class="box-title-group">
+            <h2 class="heading-2">3. Chart of ACLED Strikes and Fatalities this year - by day</h2>
+            <p class="body-text-2">Daily 2026 long-range strike activity (Aeris daily strike telemetry by munition class) plotted alongside daily ACLED fatality cadence across the year to date.</p>
+          </div>
+          <div class="box-controls">
+            <div class="pill-group" id="daily-smoothing-filter" aria-label="Daily display mode">
+              <button class="pill-btn active" data-smooth="raw">Daily Raw</button>
+              <button class="pill-btn" data-smooth="7d">7-Day Rolling Avg</button>
+            </div>
+            <select class="select-control" id="daily-month-filter" aria-label="Filter by month">
+              <option value="all">Full Year 2026 (Jan 01 &ndash; Dec 12)</option>
+              <option value="2026-01">January 2026</option>
+              <option value="2026-02">February 2026</option>
+              <option value="2026-03">March 2026</option>
+              <option value="2026-04">April 2026</option>
+              <option value="2026-05">May 2026</option>
+              <option value="2026-06">June 2026</option>
+              <option value="2026-07">July 2026</option>
+              <option value="2026-08">August 2026</option>
+              <option value="2026-09">September 2026</option>
+              <option value="2026-10">October 2026</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-12">December 2026 (to Dec 12)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chart-wrapper tall">
+          <canvas id="chart-acled-daily"></canvas>
+        </div>
+
+        <div class="box-footer">
+          <div class="metric-summary-inline">
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#1d4ed8"></span>Daily Strike UAVs</span>
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#7c3aed"></span>Ballistic / Cruise / Air Missiles</span>
+            <span class="metric-chip body-sub-text-1"><span class="dot-indicator" style="background:#dc2626"></span>ACLED Daily Fatality Rate (weekly fatalities &divide; 7)</span>
+          </div>
+          <p class="body-sub-text-2">
+            Note: ACLED exports report weekly buckets (Saturdays through Nov 28); daily fatality cadence reflects weekly ACLED totals distributed across each 7-day window alongside daily Aeris strike counts.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ====================================================================
+         TAB TWO: OBLAST ANALYSIS
+         ==================================================================== -->
+    <section id="tab-oblast" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-oblast">
+
+      <!-- Oblast Controls & Selected Oblast KPI Strip -->
+      <div class="dashboard-box" style="margin-bottom: 20px; padding: 18px 24px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+          <div>
+            <h2 class="heading-2" id="selected-oblast-title">Oblast Focus: Zaporizhzhia (Запорізька)</h2>
+            <p class="body-sub-text-1" id="selected-oblast-subtitle">Click any region tile or table row below to inspect regional ACLED strikes, fatalities, weapon mix, and air-raid alert duration.</p>
+          </div>
+          <div class="box-controls">
+            <label for="oblast-selector" class="body-sub-text-1">Select Oblast:</label>
+            <select id="oblast-selector" class="select-control"></select>
+            <div class="pill-group" id="oblast-metric-toggle">
+              <button class="pill-btn active" data-metric="events">Color by Strikes</button>
+              <button class="pill-btn" data-metric="fatalities">Color by Fatalities</button>
+              <button class="pill-btn" data-metric="alerts">Color by Alert Hours</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Oblast KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="body-sub-text-1">2026 ACLED Strikes / Events</span>
+          <span class="kpi-value primary" id="ob-kpi-events">14,354</span>
+          <span class="body-sub-text-2" id="ob-kpi-share">23.4% of national events</span>
+        </div>
+        <div class="kpi-card">
+          <span class="body-sub-text-1">2026 ACLED Reported Fatalities</span>
+          <span class="kpi-value danger" id="ob-kpi-fatalities">4,034</span>
+          <span class="body-sub-text-2" id="ob-kpi-fat-share">25.7% of national fatalities</span>
+        </div>
+        <div class="kpi-card">
+          <span class="body-sub-text-1">Cumulative Air Alert Duration (2026)</span>
+          <span class="kpi-value warning" id="ob-kpi-alerts">6,920.0 hrs</span>
+          <span class="body-sub-text-2" id="ob-kpi-alert-avg">Avg 1,200.0 mins/day across 346 days</span>
+        </div>
+        <div class="kpi-card">
+          <span class="body-sub-text-1">Dominant Strike Modality</span>
+          <span class="kpi-value" id="ob-kpi-modality" style="font-size:1.25rem;">Air / Drone Strike</span>
+          <span class="body-sub-text-2" id="ob-kpi-modality-detail">9,102 air/drone vs 5,210 shelling</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Grid: Regional Intensity Matrix + Selected Oblast Trend -->
+      <div class="two-col-grid">
+        <article class="dashboard-box" style="margin-bottom:0;">
+          <div class="box-header">
+            <div class="box-title-group">
+              <h3 class="heading-3">Regional Intensity Grid (All 27 Administrative Units)</h3>
+              <p class="body-sub-text-2">Ranked by 2026 ACLED event volume. Click any tile to update regional breakdown charts.</p>
+            </div>
+          </div>
+          <div class="oblast-tile-grid" id="oblast-tile-grid"></div>
+        </article>
+
+        <article class="dashboard-box" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="box-header">
+              <div class="box-title-group">
+                <h3 class="heading-3" id="oblast-trend-heading">4-Week Strike &amp; Fatality Trajectory: Zaporizhzhia</h3>
+                <p class="body-sub-text-2">Four-week bucketed ACLED events and fatalities in 2026.</p>
+              </div>
+            </div>
+            <div class="chart-wrapper compact">
+              <canvas id="chart-oblast-trend"></canvas>
+            </div>
+          </div>
+          <div class="box-footer">
+            <span class="body-sub-text-2" id="oblast-weapon-summary">Sub-event breakdown loaded from ACLED Raw &amp; Aeris Oblast Alerts.</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Top Oblasts Comparative Horizontal Bar Chart -->
+      <article class="dashboard-box">
+        <div class="box-header">
+          <div class="box-title-group">
+            <h2 class="heading-2">Top 15 Oblasts: ACLED Strikes vs. Fatalities (2026 YTD)</h2>
+            <p class="body-text-2">Comparative ranking of the most heavily targeted Ukrainian regions by total ACLED events and fatalities.</p>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chart-oblast-top15"></canvas>
+        </div>
+      </article>
+
+      <!-- Full Sortable Oblast Table -->
+      <article class="dashboard-box">
+        <div class="box-header">
+          <div class="box-title-group">
+            <h2 class="heading-2">Complete Oblast Breakdown Table</h2>
+            <p class="body-text-2">Click any column header to sort; click a row to inspect that region above.</p>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table" id="oblast-data-table">
+            <thead>
+              <tr>
+                <th class="body-sub-text-1" data-sort="name">Oblast / Region</th>
+                <th class="body-sub-text-1 num-col" data-sort="events">ACLED Strikes &#9662;</th>
+                <th class="body-sub-text-1 num-col" data-sort="fatalities">ACLED Fatalities</th>
+                <th class="body-sub-text-1 num-col" data-sort="airDrone">Air / Drone</th>
+                <th class="body-sub-text-1 num-col" data-sort="shelling">Shelling / Missile</th>
+                <th class="body-sub-text-1 num-col" data-sort="totalAlertHours">Alert Hours (2026)</th>
+                <th class="body-sub-text-1 num-col" data-sort="daysWithAlerts">Alert Days</th>
+              </tr>
+            </thead>
+            <tbody id="oblast-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
+      <p class="body-sub-text-1">Ukraine Conflict &amp; Strike Analysis Dashboard &bull; Static Build Ready for GitHub Pages / GitHub Actions</p>
+      <p class="body-sub-text-2">Data compiled from UN OHCHR HRMMU, ACLED (2026 YTD), and Aeris Telemetry datasets.</p>
+    </div>
+  </footer>
+
+  <!-- Embedded Static Data Bundle + Application Logic -->
+  <script src="data/dashboard-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
